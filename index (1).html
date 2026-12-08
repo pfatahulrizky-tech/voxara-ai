@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b18">
+<title>VOXARA AI — Your Voice, Your Creation</title>
+<style>
+:root{--bg:#090b18;--panel:#11152a;--panel2:#171d36;--line:#293052;--text:#f4f5ff;--muted:#9ba4c7;--purple:#9b7bff;--blue:#4d9dff;--cyan:#64e2ef}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#242052 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,textarea,select,input{font:inherit}button{cursor:pointer}
+.app{max-width:1100px;margin:auto;min-height:100vh;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.5px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;box-shadow:0 0 24px #8064ff66}.logo span{font-weight:900;font-size:20px}
+.tag{color:var(--muted);font-size:11px;letter-spacing:1.4px}
+.pill{border:1px solid var(--line);color:#c9c5ff;background:#17152d;padding:8px 12px;border-radius:30px;font-size:12px}
+.layout{display:grid;grid-template-columns:210px 1fr;gap:18px}
+nav,.panel,.stat{background:#11152add;border:1px solid var(--line);border-radius:18px}
+nav{padding:12px;height:max-content;position:sticky;top:12px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:11px;text-align:left;margin:3px 0}
+nav button.active,nav button:hover{background:linear-gradient(100deg,#7559d633,#3c80e633);color:white}
+main{min-width:0}.page{display:none}.page.active{display:block}
+h1{font-size:clamp(25px,5vw,36px);line-height:1.15;margin:4px 0 8px}h2{font-size:19px;margin:0 0 14px}.sub{color:var(--muted);margin:0 0 22px}
+.hero{padding:24px;background:linear-gradient(120deg,#33236a,#152d59 70%,#102a3b);border:1px solid #6557a0;border-radius:20px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-55px;top:-75px;background:#a58bff33;filter:blur(2px)}
+.hero p{color:#d8dcff;max-width:520px}.hero strong{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.stat{padding:16px}.stat b{font-size:22px;display:block}.stat span{color:var(--muted);font-size:12px}
+.panel{padding:18px;margin-bottom:14px}.field{display:block;color:#cbd1ef;font-size:13px;margin:13px 0 7px}
+textarea,select,input[type=text]{width:100%;background:#090d1e;color:var(--text);border:1px solid #343d66;border-radius:12px;padding:13px;outline:none}
+textarea{min-height:160px;resize:vertical}textarea:focus,select:focus{border-color:var(--purple)}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1;min-width:130px}
+input[type=range]{width:100%;accent-color:var(--purple)}
+.btn{border:0;border-radius:12px;padding:12px 17px;color:white;background:linear-gradient(100deg,#865eff,#398dff);font-weight:700}
+.btn.secondary{background:#202846;border:1px solid #3a456f;color:#e5e8ff}.btn.ghost{background:transparent;border:1px solid var(--line);color:#d5d9f2}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.note{font-size:12px;color:var(--muted);margin-top:12px}.voice{padding:14px;border:1px solid var(--line);border-radius:14px;background:#0d1226;margin:8px 0}
+.voice small{color:var(--muted)}.history-item{padding:13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.badge{font-size:11px;color:#b7a6ff;background:#32265d;padding:4px 8px;border-radius:20px}
+footer{text-align:center;color:#727c9e;font-size:11px;padding:25px 0}
+@media(max-width:720px){.app{padding:13px}.layout{grid-template-columns:1fr}nav{position:static;display:flex;overflow:auto;gap:4px;padding:7px}nav button{white-space:nowrap;width:auto;margin:0;padding:10px;font-size:12px}.grid{grid-template-columns:1fr 1fr}.tag{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand"><div class="logo"><span>V</span></div><div>VOXARA AI<div class="tag">YOUR VOICE, YOUR CREATION</div></div></div></div><span class="pill">✦ STARTER DEMO</span></header>
+<div class="layout">
+<nav aria-label="Navigasi">
+<button class="active" data-page="dashboard">⌂ Dashboard</button>
+<button data-page="studio">◉ TTS Studio</button>
+<button data-page="voices">♫ Voice Library</button>
+<button data-page="audio">▤ My Audio</button>
+<button data-page="premium">✧ Premium</button>
+<button data-page="settings">⚙ Settings</button>
+</nav>
+<main>
+<section class="page active" id="dashboard">
+<div class="hero"><span class="badge">AI VOICE WORKSPACE</span><h1>Ubah teks menjadi suara.</h1><p>Selamat datang di <strong>VOXARA AI</strong>. Siapkan naskah, pilih suara, lalu coba pratinjau audio langsung dari browser.</p><button class="btn" data-go="studio">Mulai TTS Studio →</button></div>
+<div class="grid"><div class="stat"><b>01</b><span>Workspace demo</span></div><div class="stat"><b>6</b><span>Menu aplikasi</span></div><div class="stat"><b>Free</b><span>Mode prototype</span></div></div>
+<div class="panel"><h2>Mulai dengan tiga langkah</h2><p>1. Tulis atau tempel naskah di TTS Studio.</p><p>2. Pilih suara yang tersedia di perangkat.</p><p>3. Tekan Preview Voice untuk mendengarkan.</p></div>
+</section>
+<section class="page" id="studio">
+<h1>TTS Studio</h1><p class="sub">Studio text-to-speech VOXARA AI.</p>
+<div class="panel"><label class="field" for="script">Masukkan teks kamu</label><textarea id="script" maxlength="3000" placeholder="Ketik naskah yang ingin diubah menjadi suara..."></textarea><div class="note"><span id="count">0</span>/3000 karakter</div>
+<div class="row"><div><label class="field" for="voice">Pilihan suara perangkat</label><select id="voice"><option value="">Suara default perangkat</option></select></div><div><label class="field" for="rate">Kecepatan: <span id="rateVal">1.0</span>x</label><input id="rate" type="range" min=".6" max="1.5" step=".1" value="1"></div><div><label class="field" for="pitch">Nada: <span id="pitchVal">1.0</span></label><input id="pitch" type="range" min=".7" max="1.4" step=".1" value="1"></div></div>
+<div class="actions"><button class="btn" id="preview">▶ Preview Voice</button><button class="btn secondary" id="stop">■ Stop</button><button class="btn ghost" id="save">Simpan ke riwayat</button></div>
+<p class="note">Catatan: pratinjau memakai fitur suara bawaan browser/perangkat. Belum memakai ElevenLabs dan belum menghasilkan MP3.</p></div>
+</section>
+<section class="page" id="voices"><h1>Voice Library</h1><p class="sub">Pilihan suara yang tersedia bergantung pada perangkat dan browser.</p><div class="panel"><div class="voice"><b>Suara perangkat</b><br><small>Pilih suara yang muncul pada menu TTS Studio. Ketersediaan bahasa berbeda-beda.</small></div><button class="btn secondary" data-go="studio">Pilih suara di TTS Studio</button></div></section>
+<section class="page" id="audio"><h1>My Audio</h1><p class="sub">Riwayat naskah yang kamu simpan di sesi browser ini.</p><div class="panel" id="history"><p class="note">Belum ada riwayat tersimpan.</p></div></section>
+<section class="page" id="premium"><h1>VOXARA Premium</h1><p class="sub">Rencana fitur untuk versi mendatang.</p><div class="panel"><span class="badge">COMING LATER</span><h2>Lebih banyak kemampuan suara</h2><p>Target fitur: suara AI berkualitas tinggi, kuota penggunaan, ekspor audio, dan riwayat cloud.</p><p class="note">Belum ada paket berbayar atau pembayaran aktif pada prototype ini.</p></div></section>
+<section class="page" id="settings"><h1>Settings</h1><p class="sub">Pengaturan prototype.</p><div class="panel"><h2>Tentang aplikasi</h2><p>Nama: VOXARA AI</p><p>Versi: Prototype 1.0</p><p>Status: Frontend demo</p><p class="note">Jangan masukkan kata sandi, data pribadi, atau API key ke prototype ini.</p></div></section>
+</main></div><footer>© 2026 VOXARA AI · Your Voice, Your Creation</footer>
+</div>
+<script>
+const navButtons=[...document.querySelectorAll('nav button')];
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+const scriptBox=document.getElementById('script'),count=document.getElementById('count');
+scriptBox.addEventListener('input',()=>count.textContent=scriptBox.value.length);
+const rate=document.getElementById('rate'),pitch=document.getElementById('pitch');
+rate.addEventListener('input',()=>document.getElementById('rateVal').textContent=Number(rate.value).toFixed(1));
+pitch.addEventListener('input',()=>document.getElementById('pitchVal').textContent=Number(pitch.value).toFixed(1));
+let voices=[];
+function loadVoices(){voices=speechSynthesis.getVoices();const sel=document.getElementById('voice');const old=sel.value;sel.innerHTML='<option value="">Suara default perangkat</option>';voices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});sel.value=old;}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+document.getElementById('preview').onclick=()=>{const t=scriptBox.value.trim();if(!t){alert('Tulis teks terlebih dahulu.');return;}if(!('speechSynthesis' in window)){alert('Browser ini tidak mendukung pratinjau suara.');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=document.getElementById('voice').value;if(v!=='')u.voice=voices[Number(v)];u.rate=Number(rate.value);u.pitch=Number(pitch.value);speechSynthesis.speak(u);};
+document.getElementById('stop').onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();};
+const saved=[];
+function renderHistory(){const box=document.getElementById('history');if(!saved.length){box.innerHTML='<p class="note">Belum ada riwayat tersimpan.</p>';return;}box.innerHTML=saved.map((s,i)=>'<div class="history-item"><span>'+s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).slice(0,90)+'</span><button class="btn ghost" data-read="'+i+'">▶</button></div>').join('');box.querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>{scriptBox.value=saved[Number(b.dataset.read)];count.textContent=scriptBox.value.length;showPage('studio');});}
+document.getElementById('save').onclick=()=>{const t=scriptBox.value.trim();if(!t){alert('Tulis teks terlebih dahulu.');return;}saved.unshift(t);renderHistory();alert('Naskah disimpan di riwayat sesi ini.');};
+</script>
+</body></html>
